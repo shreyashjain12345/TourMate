@@ -1,0 +1,18 @@
+In this project i have made a system in which we can manage the chess tournaments.
+2 Databases will be like there in the mysql tourmate and tournaments.
+tourmate database will have a table users with serial no, email id, username, passward. 
+Firstly we have home page which consists of login and register pages.
+When we register on the register page then the username, email id, passward will be saved in the users table and a new empty table named as the username of the registered person for listing all the tournaments of that person.
+once we register then we can lead to the login page for login.
+then we will login and then a dashboard page will appear in which there are 2 options: create new tournament or my tournaments.
+when we click on the create tournament we will have 2 options: all in one tournament (all players in 1 goups) or grouped tournament (players in groups either 2 or 4).
+when we click on the all in one tournament a new page will appear in such a way we can name the tournament and it has 2 options on top (knockout,random number of rounds) and in down of that we will have a page in which we can add the names of atmost 150 players which can play the tournament.
+when we click on start tournament we can add the table in tournament database in mysql with 2 columns (serial number, name) and then we can add the dynamic number of columns as rounds.
+then a new page will appear on the basis of knockout or random number of rounds. if knockout then the round wise list of tables will be appear in such a way:
+    <Table number 1>: <player 1>  (result) <player 2>
+    <Table number 2>: <player 3>  (result) <player 4> and so on.
+then in the result we can give the result as 1-0, 0-1, 0.5-0.5 or 0-0 if both players dont come.
+then these points are added to the database in the new column named round 1 then we will go to next round with only players with points not equal to 0.
+then next round players will be arranged according to the swiss system and it will take till only 1 player will be left and will be the winner.
+this is all about the knockout if random number of rounds then the players will be saved in same database but with coumns as round ,1 round 2 upto number of rounds. then again the rounds will be there as per the swiss system and when all rounds are over we will create a new column called buckles as per the chess tournament law. 
+then we will check the points if 2 or more people are having same points we will check the buckles if buckles are also same we will have a tiebreak page and then whoeever will be the winner will be victorious. 

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - TourMate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background: url('https://images.unsplash.com/photo-1508780709619-79562169bc64?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Roboto', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .register-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 35px;
+      border-radius: 15px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(12px);
+      color: white;
+      max-width: 450px;
+      width: 100%;
+    }
+
+    .form-label,
+    .form-control::placeholder,
+    h3, a {
+      color: white !important;
+    }
+
+    .form-control {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+    }
+
+    .form-control:focus {
+      background-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 5px #ffc107;
+    }
+
+    .btn-success {
+      background-color: #00e676;
+      border: none;
+      font-weight: bold;
+    }
+
+    .btn-success:hover {
+      background-color: #00c853;
+    }
+
+    .btn-outline-secondary {
+      color: white;
+      border-color: white;
+    }
+
+    .btn-outline-secondary:hover {
+      background-color: white;
+      color: black;
+    }
+
+    a {
+      color: #ffc107;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<div class="register-box">
+  <h3 class="text-center mb-4">Create a TourMate Account</h3>
+  <form method="POST" action="{{ url_for('main.register') }}">
+    <div class="mb-3">
+      <label class="form-label">Username</label>
+      <input type="text" name="username" class="form-control" placeholder="Choose a username" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email address</label>
+      <input type="email" name="email" class="form-control" placeholder="Enter email" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Password</label>
+      <div class="input-group">
+        <input type="password" name="password" id="reg-password" class="form-control" placeholder="Password" required>
+        <button type="button" class="btn btn-outline-secondary" onclick="toggleRegPassword()">Show</button>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-success w-100 mt-3">Register</button>
+    <div class="text-center mt-3">
+      <a href="{{ url_for('main.login') }}">Already have an account? Login</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  function toggleRegPassword() {
+    const input = document.getElementById("reg-password");
+    input.type = input.type === "password" ? "text" : "password";
+  }
+</script>
+
+</body>
+</html>
+
+
